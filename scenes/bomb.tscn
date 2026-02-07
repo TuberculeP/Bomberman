@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://dlkouw8n3gafh"]
+
+[ext_resource type="Texture2D" uid="uid://dcvyoy1syyf77" path="res://assets/sprites/tileset.png" id="1_4kkau"]
+[ext_resource type="Script" uid="uid://blusxij8wiail" path="res://scripts/bomb.gd" id="1_vpdcx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kkau"]
+radius = 7.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kkau"]
+atlas = ExtResource("1_4kkau")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpdcx"]
+atlas = ExtResource("1_4kkau")
+region = Rect2(16, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j15uc"]
+atlas = ExtResource("1_4kkau")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84slv"]
+atlas = ExtResource("1_4kkau")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nxi8k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kkau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vpdcx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j15uc")
+}],
+"loop": true,
+"name": &"explode",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84slv")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_vpdcx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"explode"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_j15uc"]
+resource_name = "explode"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"explode"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_84slv"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nxi8k"]
+_data = {
+&"RESET": SubResource("Animation_vpdcx"),
+&"explode": SubResource("Animation_j15uc"),
+&"idle": SubResource("Animation_84slv")
+}
+
+[node name="Bomb" type="Area2D" unique_id=1913941754]
+script = ExtResource("1_vpdcx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=736569308]
+shape = SubResource("CircleShape2D_4kkau")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1193326168]
+sprite_frames = SubResource("SpriteFrames_nxi8k")
+animation = &"explode"
+autoplay = "idle"
+
+[node name="Timer" type="Timer" parent="." unique_id=796543471]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=285999675]
+libraries/ = SubResource("AnimationLibrary_nxi8k")
+autoplay = &"idle"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

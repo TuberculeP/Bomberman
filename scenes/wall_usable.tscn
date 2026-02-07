@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://qqkyo4v1njmw"]
+
+[ext_resource type="Texture2D" uid="uid://dcvyoy1syyf77" path="res://assets/sprites/tileset.png" id="1_bs2ht"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ktk7"]
+size = Vector2(16, 16)
+
+[node name="Wall" type="StaticBody2D" unique_id=979529401]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1641218413]
+shape = SubResource("RectangleShape2D_2ktk7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=645976038]
+texture = ExtResource("1_bs2ht")
+region_enabled = true
+region_rect = Rect2(0, 16, 16, 16)

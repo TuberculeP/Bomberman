@@ -1,0 +1,118 @@
+[gd_scene format=4 uid="uid://dbdgq01kkamam"]
+
+[ext_resource type="Texture2D" uid="uid://dcvyoy1syyf77" path="res://assets/sprites/tileset.png" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://beri8cfmweo7m" path="res://scenes/player.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://upcjky6neau5" path="res://scenes/wall.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://dlkouw8n3gafh" path="res://scenes/bomb.tscn" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://cej700mrqgq1t" path="res://scripts/game_manager.gd" id="5_iywne"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uwrxv"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
+texture = ExtResource("1_uwrxv")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_lnu2h"]
+physics_layer_0/collision_layer = 1
+physics_layer_0/physics_material = SubResource("PhysicsMaterial_uwrxv")
+sources/1 = SubResource("TileSetAtlasSource_yqjtg")
+
+[node name="Game" type="Node2D" unique_id=1844161870]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=842634975]
+position = Vector2(-72, 72)
+tile_map_data = PackedByteArray("AAAAAP//AQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAFAP//AQAAAAAAAAAGAP//AQAAAAAAAAAHAP//AQAAAAAAAAAIAP//AQAAAAAAAAAIAP7/AQAAAAAAAAAIAP3/AQAAAAAAAAAIAPz/AQAAAAAAAAAIAPv/AQAAAAAAAAAIAPr/AQAAAAAAAAAIAPn/AQAAAAAAAAAIAPj/AQAAAAAAAAAIAPf/AQAAAAAAAAAHAPf/AQAAAAAAAAAGAPf/AQAAAAAAAAAFAPf/AQAAAAAAAAAEAPf/AQAAAAAAAAADAPf/AQAAAAAAAAACAPf/AQAAAAAAAAABAPf/AQAAAAAAAAAAAPf/AQAAAAAAAAAAAPj/AQAAAAAAAAAAAPn/AQAAAAAAAAAAAPr/AQAAAAAAAAAAAPv/AQAAAAAAAAAAAPz/AQAAAAAAAAAAAP3/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAHAP3/AQAAAAAAAAAGAP3/AQAAAAAAAAAFAP3/AQAAAAAAAAAEAP3/AQAAAAAAAAADAP3/AQAAAAAAAAACAP3/AQAAAAAAAAABAP3/AQAAAAAAAAABAPz/AQAAAAAAAAACAPz/AQAAAAAAAAADAPz/AQAAAAAAAAAEAPz/AQAAAAAAAAAFAPz/AQAAAAAAAAAGAPz/AQAAAAAAAAAHAPz/AQAAAAAAAAAGAPv/AQAAAAAAAAAFAPv/AQAAAAAAAAAEAPv/AQAAAAAAAAADAPv/AQAAAAAAAAACAPv/AQAAAAAAAAABAPv/AQAAAAAAAAAHAPv/AQAAAAAAAAAHAPr/AQAAAAAAAAAGAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAADAPr/AQAAAAAAAAACAPr/AQAAAAAAAAABAPr/AQAAAAAAAAABAPn/AQAAAAAAAAACAPn/AQAAAAAAAAADAPn/AQAAAAAAAAAEAPn/AQAAAAAAAAAFAPn/AQAAAAAAAAAGAPn/AQAAAAAAAAAHAPn/AQAAAAAAAAAFAPj/AQAAAAAAAAAEAPj/AQAAAAAAAAADAPj/AQAAAAAAAAACAPj/AQAAAAAAAAABAPj/AQAAAAAAAAAGAPj/AQAAAAAAAAAHAPj/AQAAAAAAAAD//wAAAQAFAAIAAAD///f/AQAFAAEAAAD///j/AQAFAAEAAAD///n/AQAFAAEAAAD///r/AQAFAAEAAAD///v/AQAFAAEAAAD///z/AQAFAAEAAAD///3/AQAFAAEAAAD///7/AQAFAAEAAAD/////AQAFAAEAAAD///b/AQAFAAAAAAAJAAAAAQAHAAIAAAAJAPb/AQAHAAAAAAAJAPf/AQAHAAEAAAAJAPj/AQAHAAEAAAAJAPn/AQAHAAEAAAAJAPr/AQAHAAEAAAAJAPv/AQAHAAEAAAAJAPz/AQAHAAEAAAAJAP3/AQAHAAEAAAAJAP7/AQAHAAEAAAAJAP//AQAHAAEAAAAIAAAAAQAGAAIAAAAHAAAAAQAGAAIAAAAGAAAAAQAGAAIAAAAFAAAAAQAGAAIAAAAEAAAAAQAGAAIAAAADAAAAAQAGAAIAAAACAAAAAQAGAAIAAAABAAAAAQAGAAIAAAAAAAAAAQAGAAIAAAAIAPb/AQAGAAAAAAAHAPb/AQAGAAAAAAAGAPb/AQAGAAAAAAAFAPb/AQAGAAAAAAAEAPb/AQAGAAAAAAADAPb/AQAGAAAAAAACAPb/AQAGAAAAAAABAPb/AQAGAAAAAAAAAPb/AQAGAAAAAAA=")
+tile_set = SubResource("TileSet_lnu2h")
+
+[node name="Player" parent="." unique_id=1922102769 instance=ExtResource("2_yqjtg")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1243691553]
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
+
+[node name="Wall" parent="." unique_id=979529401 instance=ExtResource("3_lnu2h")]
+position = Vector2(-48, 48)
+
+[node name="Wall2" parent="." unique_id=995898626 instance=ExtResource("3_lnu2h")]
+position = Vector2(48, 48)
+
+[node name="Wall3" parent="." unique_id=814123960 instance=ExtResource("3_lnu2h")]
+position = Vector2(48, -48)
+
+[node name="Wall4" parent="." unique_id=643585482 instance=ExtResource("3_lnu2h")]
+position = Vector2(-48, -48)
+
+[node name="Wall5" parent="." unique_id=185843924 instance=ExtResource("3_lnu2h")]
+position = Vector2(48, -16)
+
+[node name="Wall6" parent="." unique_id=1297650422 instance=ExtResource("3_lnu2h")]
+position = Vector2(-48, -16)
+
+[node name="Wall7" parent="." unique_id=1785448980 instance=ExtResource("3_lnu2h")]
+position = Vector2(48, 16)
+
+[node name="Wall8" parent="." unique_id=1178239293 instance=ExtResource("3_lnu2h")]
+position = Vector2(-48, 16)
+
+[node name="Wall9" parent="." unique_id=1453354397 instance=ExtResource("3_lnu2h")]
+position = Vector2(-16, 48)
+
+[node name="Wall10" parent="." unique_id=1899361657 instance=ExtResource("3_lnu2h")]
+position = Vector2(-16, -48)
+
+[node name="Wall11" parent="." unique_id=1973735327 instance=ExtResource("3_lnu2h")]
+position = Vector2(-16, -16)
+
+[node name="Wall12" parent="." unique_id=1894786047 instance=ExtResource("3_lnu2h")]
+position = Vector2(-16, 16)
+
+[node name="Wall13" parent="." unique_id=1562851437 instance=ExtResource("3_lnu2h")]
+position = Vector2(17, 48)
+
+[node name="Wall14" parent="." unique_id=1154653235 instance=ExtResource("3_lnu2h")]
+position = Vector2(17, -48)
+
+[node name="Wall15" parent="." unique_id=1119009971 instance=ExtResource("3_lnu2h")]
+position = Vector2(17, -16)
+
+[node name="Wall16" parent="." unique_id=708947082 instance=ExtResource("3_lnu2h")]
+position = Vector2(17, 16)
+
+[node name="SpawnableBomb" parent="." unique_id=1913941754 instance=ExtResource("4_lbhrr")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-108, -32)
+monitoring = false
+monitorable = false
+
+[node name="GameManager" type="Node" parent="." unique_id=116789554]
+script = ExtResource("5_iywne")
+
+[connection signal="request_bomb" from="Player" to="GameManager" method="_on_player_request_bomb"]
